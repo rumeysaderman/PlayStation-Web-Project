@@ -1,0 +1,599 @@
+@import url('https://fonts.googleapis.com/css2?family=Electrolize&display=swap');
+
+/*!base css start */
+*{
+    margin: 0;
+}
+body{
+  font-family: "Electrolize", sans-serif;
+  min-height: 200vh;
+  background-color: rgb(10, 10, 61);
+}
+/*!base css end */
+
+
+/*! navbar start */
+.navbar{
+    background-color: rgb(60, 55, 212);
+    height: 60px;
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items:  center;
+}
+
+.navbar-wrapper{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.menu-list{
+    display: flex;
+    list-style: none;
+    column-gap: 30px;
+}
+
+.menu-list-item{
+    cursor: pointer;
+    color: goldenrod;
+}
+
+.menu-list-item:hover{
+    font-weight:  bold;
+}
+.menu-list-item.active{
+    font-weight: bold;
+}
+
+.profile-container{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: goldenrod;
+    right: 20px;
+    top: 30%;
+    transform: translateY(-50%);
+    position: relative;
+
+}
+
+.profile-picture{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-text-container{
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+    cursor: pointer;
+    font-size: 25px;
+
+}
+
+
+.profile-dropdown.show {
+    display: block;
+}
+
+/*! navbar end */
+
+
+
+
+/*! featured start */
+.featured-content{
+    background: url("resimler/arkaplan15.png") center center  no-repeat;
+    padding: 50px;
+    height: calc(100vh - 160px);
+    background-size: cover;
+    background-position: center;
+}
+
+.featured-title{
+    width: 1000px;
+    display: block;
+    margin: auto;
+    height: 200px;
+    opacity: 0.6;
+}
+
+.featured-desc{
+    width: 1000px;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+    margin: 1px 0;
+    opacity: 0.6;
+    margin: auto;
+}
+
+.featured-buttons{
+    display: flex;
+    column-gap: 20px;
+    display: flex;
+    justify-content: center;
+
+}
+
+.featured-buttons button{
+    padding: 10px 25px;
+    border-radius: 2px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    column-gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: rgb(145, 142, 142)
+}
+/*! featured content end*/
+
+
+/* logo efekti */
+
+ .logo {
+    position: relative;
+    animation: glitch 1s steps(2) infinite;
+    color: ghostwhite;
+    font-size: 30px;
+
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 0 blue; }
+    50% { text-shadow: -2px 0 cyan; }
+    100% { text-shadow: 2px 0 blue; }
+}
+
+
+  .hidden {
+    display: none;
+}
+
+.content-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #111;
+    color: white;
+    border-radius: 10px;
+}
+/* logo efekti bitiş*/
+
+/*!game list start */
+
+
+.game-list{
+    list-style: none;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    column-gap: 30px;
+    transform: translateX(0);
+    transition: 1s all ease-in-out;
+}
+
+.game-list-wrapper{
+    overflow: hidden;
+    position: relative;
+
+}
+
+
+.game-list-title{
+    color: rgb(135, 116, 255);
+    font-size: 40px;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+.game-img{
+    width: 270px;
+    height: 350px;
+    object-fit: cover;
+    transition: 1s all ease-in-out;
+}
+
+.game-item{
+    position: relative;
+
+}
+
+
+.game-item:hover .game-info {
+    opacity: 1;
+    
+}
+
+.game-item:hover .game-img {
+    transform: scale(1.2);
+    margin: 0 30px;
+    opacity: .5;
+    
+}
+
+.game-info{
+    background-color: rgba(40, 40, 40, 0.4);
+    padding: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    color: white;
+    top: 10%;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+}
+
+.arrow{
+    width: 100px;
+    display: flex;
+    font-size: 120px;
+    color: white;
+    position: absolute;
+    right: 0;
+    top: 100px;
+    opacity: .5;
+    transition: .5s ease all;
+    cursor: pointer;
+}
+
+.arrow:hover {
+    opacity: 1;
+}
+
+.game-item {
+    cursor: pointer;
+}
+
+/*!game list end */
+
+
+
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #02022c;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 70%;
+    text-align: center;
+    transform: translateY(-50px) scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+
+.modal.show .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.close-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: rgb(128, 89, 237);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Playstation Modal yazıları */
+#psModal .modal-content h2 {
+    font-size: 35px;   
+    margin-bottom: 15px;
+}
+
+#psModal .modal-content p {
+    font-size: 20px;   
+    line-height: 1.5;  
+}
+
+
+
+/* modal bitiş */
+
+
+/* slider butonları */
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.slider-controls button {
+    padding: 6px 12px;
+    background: purple;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* slider butonları bitiş */
+
+
+
+
+
+
+/* hesabım menüsü*/
+
+.profile-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #111;
+    color: white;
+    width: 160px;
+    border-radius: 8px;
+    display: none;
+    z-index: 100;
+    display: none;
+}
+
+.profile-dropdown ul {
+    list-style: none;
+    padding: 10px;
+}
+
+.profile-dropdown li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.profile-dropdown li:hover {
+    background: #333;
+}
+   
+
+
+
+.profile-text-container {
+    cursor: pointer;
+}
+ 
+.profile-text-container:hover {
+    color: #1db954; 
+}
+
+/* hesabım menüsü bitiş */
+
+
+
+
+
+/* Oyunlar modal yazıları */
+#gameModal .modal-content h2 {
+    font-size: 26px;   
+    margin-bottom: 10px;
+}
+
+#gameModal .modal-content p {
+    font-size: 25px;   /* Oynanabilir model yazı boyutu  */
+    line-height: 1.5;  /* Satırlar arası boşluk daha iyi */
+}
+
+
+
+
+
+
+/* ================= RESPONSIVE EKLEMELER ================= */
+
+/* Large ekranlar (1200px altı) */
+@media (max-width: 1200px) {
+    .featured-title,
+    .featured-desc {
+        width: 80%;
+    }
+
+    .featured-buttons {
+        flex-direction: column;
+        row-gap: 15px;
+    }
+
+    .game-img {
+        width: 220px;
+        height: 300px;
+    }
+
+    .game-info {
+        font-size: 22px;
+        top: 8%;
+        left: 30px;
+    }
+}
+
+/* Tabletler (768px altı) */
+@media (max-width: 768px) {
+    .navbar-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 20px;
+    }
+
+    .featured-content {
+        padding: 20px;
+        height: auto;
+        background-size: cover;
+    }
+
+    .featured-title {
+        width: 100%;
+    }
+
+    .featured-desc {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .featured-buttons button {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+
+
+    .game-img {
+        width: 150px;
+        height: 200px;
+    }
+
+    .game-info {
+        font-size: 16px;
+        top: 0;
+        left: 0;
+    }
+
+    .arrow {
+        display: none; /* küçük ekranda slider oklarını gizle */
+    }
+
+
+/* Mobilde hover efektini kapat */
+.game-item:hover .game-img {
+    transform: none;
+    margin: 0;
+    opacity: 1;
+}
+
+}
+
+/* Mobil telefonlar (480px altı) */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .profile-text-container {
+        font-size: 16px;
+    }
+
+    .featured-buttons {
+        gap: 10px;
+    }
+
+    .featured-buttons button {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    .game-img {
+        width: 120px;
+        height: 160px;
+    }
+
+    .game-info {
+        font-size: 14px;
+        top: 0;
+        left: 0;
+        padding: 5px;
+    }
+
+    .featured-desc {
+        font-size: 14px;
+    }
+}
+ 
+
+
+
+
+/* ================= RESPONSIVE SLIDER & MODAL ================= */
+
+/* Slider ve oyun listesi mobil uyum */
+@media (max-width: 768px) {
+    .game-list-wrapper {
+        overflow-x: auto; 
+        -webkit-overflow-scrolling: touch; 
+    }
+
+    .game-list {
+        flex-wrap: nowrap; 
+        gap: 10px;
+        transform: translateX(0) !important;
+    }
+
+    .arrow {
+        display: none; 
+    }
+}
+
+/* Modal mobil uyum */
+@media (max-width: 480px) {
+    .modal-content {
+        width: 90%;
+        max-width: 90%;
+        padding: 15px;
+        font-size: 14px;
+        overflow-y: auto; 
+        max-height: 80vh; 
+    }
+
+    .psModal img {
+        width: 100%;
+        height: auto;
+    }
+
+    .featured-title {
+        width: 100%;
+    }
+
+    .featured-desc {
+        width: 100%;
+    }
+
+    .featured-buttons button {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
+
+
+
+.game-list-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Mobilde hover yok → oyun adı her zaman görünsün */
+@media (max-width: 768px) {
+    .game-info {
+        opacity: 1;
+        position: static;
+        background: none;
+        color: white;
+        font-size: 14px;
+        text-align: center;
+        margin-top: 5px;
+    }
+}
